@@ -69,7 +69,6 @@ The extension talks to only one endpoint, `POST /api/summarize`, at the producti
 | `background.js` *(v1.1)* | Service worker. On `onInstalled` with reason `install`, it opens `onboarding.html`. It registers the right-click menu item `summarize-page`, then runs the same flow as the popup and draws the result in a fixed overlay injected into the page (`renderOverlay`, which must stay self-contained because it runs in the page). |
 | `onboarding.html` *(v1.1)* | Welcome page: pin the icon, the two ways to summarize, and the free tier (20/month). |
 | `icons/marketeq--research.png` | One icon used at every size. |
-| `fonts/` *(v1.1)* | UnifrakturMaguntia, Cormorant Garamond, and JetBrains Mono (Latin subset, `.woff2`), bundled so extension pages work offline and make no third-party requests. Licensed under SIL OFL 1.1 (see `fonts/OFL.txt`, which ships in the zip). |
 
 ### API error handling (same in popup and overlay)
 
@@ -144,5 +143,5 @@ The extension talks to only one endpoint, `POST /api/summarize`, at the producti
 ## Notes for future work
 
 - The API URL appears in two places (`popup.js`, `background.js`). If it changes, update both. They could share a `config.js`.
-- **Theme:** the landing page and `onboarding.html` use the gothic palette (ink `#0b0a0a`, bone `#e8e0cc`, blood `#a11d22`/`#cf2b31`, blackletter + Cormorant + JetBrains Mono). The **popup** (`popup.html`) and the **right-click overlay** (`renderOverlay` in `background.js`) still use the old purple palette. The overlay can't use the bundled fonts as-is, because it runs inside the host page. It would need `web_accessible_resources` or system-font fallbacks.
+- **Theme:** there are two deliberate looks. The **landing page** is gothic and dramatic (ink/bone/blood red, blackletter), because it's marketing. **Inside the extension** (`onboarding.html`), the look is the opposite: warm, light and familiar (cream `#faf6ef`, terracotta accent `#c4552d`, the system font, with small pictures of the toolbar and right-click menu), because it's teaching someone how to use it. The popup and the right-click overlay still use the original purple, and moving them to the warm style is open.
 - Swagger UI is turned off in the API's production profile. Use the API repo's README for endpoint docs.
