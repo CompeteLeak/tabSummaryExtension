@@ -1,0 +1,8 @@
+Fonts bundled in this folder are licensed under the SIL Open Font License 1.1
+(https://openfontlicense.org), obtained from Google Fonts (https://fonts.google.com):
+
+- UnifrakturMaguntia — Copyright J. "MAG" Kaufmann
+- Cormorant Garamond — Copyright The Cormorant Project Authors (Christian Thalmann)
+- JetBrains Mono     — Copyright The JetBrains Mono Project Authors
+
+Only the Latin subset is included.
