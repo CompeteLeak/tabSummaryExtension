@@ -17,7 +17,7 @@ The product is three separate pieces in three repos. Each one ships in its own w
 |---|---|---|---|
 | **Extension** (this repo) | `CompeteLeak/tabSummaryExtension` | Users' Chrome browsers | Zip it, upload by hand in the Chrome Web Store dashboard, wait for review |
 | **API** | [`CompeteLeak/tabSummaryApi`](https://github.com/CompeteLeak/tabSummaryApi) | Railway (Spring Boot + PostgreSQL) | Merge to `main` → GitHub Actions CI → Railway deploys automatically |
-| **Landing page** | [`CompeteLeak/Webpage_Alpha_React`](https://github.com/CompeteLeak/Webpage_Alpha_React), file `public/privacy.html` | GitHub Pages | `npm run deploy` (pushing alone does **not** update the live site) |
+| **Landing page** | [`CompeteLeak/Webpage_Alpha_React`](https://github.com/CompeteLeak/Webpage_Alpha_React), file `public/privacy.html` | GitHub Pages | PR merged / push to `main` → GitHub Actions (`deploy.yml`) builds and deploys to GitHub Pages in about 2 minutes |
 
 Payments go through **Lemon Squeezy**. A purchase fires a webhook to the API, which upgrades the user to the paid tier and gives them a personal API key (`tsk_...`). The user pastes that key into the extension's ⚙ settings.
 
