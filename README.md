@@ -17,9 +17,9 @@ The product is three separate pieces in three repos. Each one ships in its own w
 |---|---|---|---|
 | **Extension** (this repo) | `CompeteLeak/tabSummaryExtension` | Users' Chrome browsers | Zip it, upload by hand in the Chrome Web Store dashboard, wait for review |
 | **API** | [`CompeteLeak/tabSummaryApi`](https://github.com/CompeteLeak/tabSummaryApi) | Railway (Spring Boot + PostgreSQL) | Merge to `main` → GitHub Actions CI → Railway deploys automatically |
-| **Landing page** | [`CompeteLeak/Webpage_Alpha_React`](https://github.com/CompeteLeak/Webpage_Alpha_React), file `public/privacy.html` | GitHub Pages | `npm run deploy` (pushing alone does **not** update the live site) |
+| **Landing page** | [`CompeteLeak/Webpage_Alpha_React`](https://github.com/CompeteLeak/Webpage_Alpha_React), file `public/privacy.html` | GitHub Pages | PR merged / push to `main` → GitHub Actions (`deploy.yml`) deploys in about 2 minutes |
 
-Payments go through **Lemon Squeezy**. A purchase fires a webhook to the API, which upgrades the user to the paid tier and gives them a personal API key (`tsk_...`). The user pastes that key into the extension's ⚙ settings.
+Payments go through **Stripe Managed Payments** (Stripe is the seller of record and handles sales tax). A purchase fires a webhook to the API, which upgrades the user to the paid tier and **emails them a personal API key** (`tsk_...`). The user pastes that key into the extension's ⚙ settings. Subscriptions started on Lemon Squeezy keep working until they're migrated; Lemon Squeezy stops processing payments on 2027-03-31.
 
 The extension talks to only one endpoint, `POST /api/summarize`, at the production URL. That URL is hard-coded in both `popup.js` and `background.js`. To test against a local API, change both.
 
@@ -30,7 +30,9 @@ The extension talks to only one endpoint, `POST /api/summarize`, at the producti
 | Branch | Version | Status |
 |---|---|---|
 | `main` | **1.0.0** | Live in the Chrome Web Store. Restored from the zip uploaded in April 2026. |
-| `onboarding-v1.1` | **1.1.0** | Built but **not yet tested or published**. Adds first-run onboarding and right-click summarize. |
+| `onboarding-v1.1` | **1.1.0** | Adds first-run onboarding and right-click summarize. Superseded by 1.1.1. |
+| `v1.1.1-links` | **1.1.1** | 1.1.0 + links to the landing page and "Find your key". Submitted for review. |
+| `v1.1.2-stripe` | **1.1.2** | 1.1.1 + the Pro checkout link points to Stripe instead of Lemon Squeezy. |
 
 **Release rule:** `main` should always match what is live in the store. Do new work on a branch, test it with Load unpacked, upload it, and merge it to `main` only once the store has approved it. Bump `"version"` in `manifest.json` for every upload. The store rejects a version number it has already seen.
 
